@@ -1,0 +1,748 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Equip Lounge — Premium Device Care & Cleaning Essentials</title>
+  <meta name="description" content="Discover the Equip Lounge collection. Premium multi-device cleaning kits, precision tools, and essential care accessories for your electronics.">
+  
+  <!-- Google Fonts: Manrope (Architectural Headings) & Inter (Refined Body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="styles.css">
+  
+  <!-- Razorpay Checkout SDK -->
+  <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+</head>
+<body>
+
+  <!-- ================= HEADER ================= -->
+  <header class="header">
+    <div class="container header-inner">
+      <a href="#" class="brand-logo">Equip Lounge</a>
+
+      <nav class="nav-links">
+        <a href="#featured" class="nav-link active">Collection</a>
+        <a href="#philosophy" class="nav-link">About</a>
+        <a href="#about" class="nav-link">Contact</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="cart-pill-btn" id="cartToggle" aria-label="Shopping Cart">
+          <span>Cart</span>
+          <span class="cart-count-badge" id="cartBadge">0</span>
+        </button>
+
+        <button class="menu-circle-btn" id="mobileMenuToggle" aria-label="Navigation Menu">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="4" y1="7" x2="20" y2="7"/>
+            <line x1="4" y1="12" x2="20" y2="12"/>
+            <line x1="4" y1="17" x2="20" y2="17"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ================= MOBILE NAVIGATION DRAWER ================= -->
+  <div class="mobile-nav-overlay" id="mobileNavOverlay"></div>
+  <aside class="mobile-nav-drawer" id="mobileNavDrawer" aria-label="Mobile Navigation">
+    <div class="mobile-nav-header">
+      <span class="brand-logo" style="font-size: 1.3rem;">Equip Lounge</span>
+      <button class="menu-circle-btn" id="mobileNavClose" aria-label="Close Navigation">&times;</button>
+    </div>
+    <div class="mobile-nav-body">
+      <nav class="mobile-nav-links">
+        <a href="#featured" class="mobile-nav-link" data-mobile-link>
+          <span>Collection</span>
+          <span class="mobile-nav-arrow">&rarr;</span>
+        </a>
+        <a href="#details" class="mobile-nav-link" data-mobile-link>
+          <span>The 7 Instruments</span>
+          <span class="mobile-nav-arrow">&rarr;</span>
+        </a>
+        <a href="#philosophy" class="mobile-nav-link" data-mobile-link>
+          <span>Design Philosophy</span>
+          <span class="mobile-nav-arrow">&rarr;</span>
+        </a>
+        <a href="#about" class="mobile-nav-link" data-mobile-link>
+          <span>Customer Reviews</span>
+          <span class="mobile-nav-arrow">&rarr;</span>
+        </a>
+      </nav>
+      
+      <div class="mobile-nav-footer">
+        <div class="mobile-nav-contact-card">
+          <span class="contact-card-tag">Customer Support</span>
+          <p style="font-size: 0.95rem; font-weight: 700; color: var(--color-green-deep); margin-bottom: 0.75rem; word-break: break-all;">
+            equiplounge@gmail.com
+          </p>
+          <a href="mailto:equiplounge@gmail.com" class="btn-sand-pill" style="width: 100%; padding: 0.75rem; background: var(--color-green-deep); color: var(--text-light); font-size: 0.85rem;">
+            ✉️ Contact via Email
+          </a>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ================= HERO SECTION (Deep Forest Green) ================= -->
+  <section class="hero-forest">
+    <div class="container">
+      <div class="hero-grid">
+        <!-- Text Column -->
+        <div>
+          <span class="eyebrow-tag">EQUIP LOUNGE</span>
+          <h1 class="hero-headline">
+            Pristine devices,<br>effortless care.
+          </h1>
+          <p class="hero-description">
+            Introducing the 7-in-1 Electronic Cleaner Kit — precision-engineered tools designed to keep every screen, keyboard, and earbud immaculately clean. One kit. Every device.
+          </p>
+          <a href="#featured" class="btn-sand-pill">
+            Shop the collection
+          </a>
+        </div>
+
+        <!-- Hero Product Showcase with High-Res Photography & 360° Turntable -->
+        <div>
+          <div class="hero-card-frame turntable-stage" id="productStage" title="Drag horizontally or use controls to rotate 360°">
+            <div class="hero-showcase-inner">
+              
+              <!-- 3D Turntable Scene -->
+              <div class="turntable-scene">
+                <!-- Turntable Base Pedestal -->
+                <div class="turntable-pedestal">
+                  <div class="pedestal-surface">
+                    <div class="pedestal-ring"></div>
+                    <div class="pedestal-inner-ring"></div>
+                  </div>
+                  <div class="pedestal-shadow" id="turntableShadow"></div>
+                </div>
+
+                <!-- 3D Rotatable Model Wrap -->
+                <div class="turntable-model-wrap" id="turntableModel">
+                  <div class="photo-3d-card" id="photo3DCard">
+                    <img src="images/cleaner-kit-product.jpg" alt="7-in-1 Electronic Cleaner Kit 360 View" class="hero-product-photo" id="heroPhoto3D">
+                    <!-- Dynamic Specular Sheen Layer that glides with angle -->
+                    <div class="turntable-sheen" id="turntableSheen"></div>
+                  </div>
+
+                  <!-- Interactive Tool Hotspots -->
+                  <div class="tool-hotspot hotspot-pen" data-tooltip="Screen Cleaning Pen (Carbon Tip)" style="top: 22%; left: 30%;">
+                    <span class="hotspot-pulse"></span>
+                    <span class="hotspot-dot">1</span>
+                  </div>
+                  <div class="tool-hotspot hotspot-brush" data-tooltip="Retractable Keyboard Sweep Brush" style="top: 48%; left: 52%;">
+                    <span class="hotspot-pulse"></span>
+                    <span class="hotspot-dot">2</span>
+                  </div>
+                  <div class="tool-hotspot hotspot-earbud" data-tooltip="Acoustic Earbud Nib & Flocking Sponge" style="top: 32%; right: 26%;">
+                    <span class="hotspot-pulse"></span>
+                    <span class="hotspot-dot">3</span>
+                  </div>
+                  <div class="tool-hotspot hotspot-spray" data-tooltip="Fine-Mist Spray Atomizer" style="top: 20%; left: 50%;">
+                    <span class="hotspot-pulse"></span>
+                    <span class="hotspot-dot">4</span>
+                  </div>
+                  <div class="tool-hotspot hotspot-puller" data-tooltip="Switch-Safe Keycap Puller" style="top: 36%; right: 38%;">
+                    <span class="hotspot-pulse"></span>
+                    <span class="hotspot-dot">5</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Ambient Brand Mark -->
+              <div class="ambient-watermark">EL</div>
+              
+              <!-- Real-time Degree Indicator -->
+              <div class="interactive-indicator" id="degreeIndicator">0&deg; PERSPECTIVE</div>
+              
+              <!-- 360 Turntable Controls Bar -->
+              <div class="turntable-controls">
+                <button type="button" class="turntable-btn" id="btnAutoSpin" title="Toggle Auto 360° Rotation" aria-label="Auto spin">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-1.19"/>
+                  </svg>
+                  <span id="spinBtnLabel">Auto 360&deg;</span>
+                </button>
+                <button type="button" class="turntable-btn" data-set-angle="0" title="Front 0° Studio View">
+                  0&deg; Front
+                </button>
+                <button type="button" class="turntable-btn" data-set-angle="45" title="45° Perspective View">
+                  45&deg; 3D
+                </button>
+                <button type="button" class="turntable-btn" data-set-angle="90" title="Macro Detail View">
+                  Detail
+                </button>
+                <button type="button" class="turntable-btn" id="btnHotspotsToggle" title="Toggle Feature Pins" aria-label="Toggle hotspots">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="3"/>
+                    <path d="M12 2v3M12 19v3M2 12h3M19 12h3"/>
+                  </svg>
+                  <span id="hotspotsLabel">Pins</span>
+                </button>
+              </div>
+
+              <!-- Deal Badge (Updated to ₹299 / SAVE 57%) -->
+              <div class="hero-badge-deal">
+                <span class="hero-badge-deal-price">₹299</span>
+                <span class="hero-badge-deal-save">SAVE 57%</span>
+              </div>
+            </div>
+          </div>
+          <div class="turntable-instruction-bar">
+            <span>&harr; Drag horizontally across turntable to rotate 360&deg;</span>
+            <span class="instruction-dot">&middot;</span>
+            <span>Click numbered pins for tool specs</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= SECTION: SELECTED FOR YOU ================= -->
+  <section class="section-light" id="featured">
+    <div class="container">
+      <span class="section-eyebrow">SELECTED FOR YOU</span>
+      <h2 class="section-title-large">Featured products</h2>
+      <p class="section-subtitle-muted">
+        Explore the pieces our team has chosen to put in the spotlight.
+      </p>
+
+      <!-- Products Grid -->
+      <div class="product-grid">
+        <!-- Product 1: Hero Product -->
+        <div class="product-card-cream">
+          <div class="product-media-wrap">
+            <span class="product-tag-pill">Bestseller</span>
+            <img src="images/cleaner-kit-product.jpg" alt="7-in-1 Electronic Cleaner Kit" class="card-product-photo">
+            <button class="product-quickview-btn" data-quickview="cleaner-7in1">Quick View & 360&deg;</button>
+          </div>
+          <div class="product-info-wrap">
+            <span class="product-vendor-label">Equip Lounge</span>
+            <h3 class="product-title">7-in-1 Electronic Cleaner Kit</h3>
+            <p class="product-short-desc">Precision multi-device tools for keyboards, screens, earbuds & ports.</p>
+            <div class="product-price-row">
+              <div class="price-group">
+                <span class="product-price">₹299</span>
+                <span class="product-price-compare">₹699</span>
+                <span class="product-discount-badge">57% OFF</span>
+              </div>
+              <button class="btn-card-add" data-add-bag data-id="cleaner-7in1" data-name="7-in-1 Electronic Cleaner Kit" data-price="299">Add to Cart</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Product 2: Screen Cleaning Spray Duo + Wipe Kit -->
+        <div class="product-card-cream">
+          <div class="product-media-wrap">
+            <span class="product-tag-pill">Optical Care</span>
+            <img src="images/cleaner-spray-product.jpg" alt="Anti-Static Screen Mist & Device Care Duo (100ml × 2)" class="card-product-photo">
+            <button class="product-quickview-btn" data-quickview="screen-spray">Quick View</button>
+          </div>
+          <div class="product-info-wrap">
+            <span class="product-vendor-label">Equip Lounge</span>
+            <h3 class="product-title">Anti-Static Screen Mist & Device Care Duo (100ml &times; 2)</h3>
+            <p class="product-short-desc">Dual fine-mist atomizers + plush buffing cloth &amp; sealed optical screen wipe.</p>
+            <div class="product-price-row">
+              <div class="price-group">
+                <span class="product-price">₹249</span>
+                <span class="product-price-compare">₹499</span>
+                <span class="product-discount-badge">50% OFF</span>
+              </div>
+              <button class="btn-card-add" data-add-bag data-id="screen-spray-01" data-name="Anti-Static Screen Mist & Device Care Duo" data-price="249">Add to Cart</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Product 3: Ultra-Soft Microfiber Cloth Set (3-Pack) -->
+        <div class="product-card-cream">
+          <div class="product-media-wrap">
+            <span class="product-tag-pill">3-Pack Essential</span>
+            <img src="images/microfiber-cloth-product.jpg" alt="Ultra-Soft Dual-Sided Microfiber Device Cloths (3-Pack)" class="card-product-photo">
+            <button class="product-quickview-btn" data-quickview="microfiber-set">Quick View</button>
+          </div>
+          <div class="product-info-wrap">
+            <span class="product-vendor-label">Equip Lounge</span>
+            <h3 class="product-title">Ultra-Soft Dual-Sided Microfiber Device Cloths (3-Pack)</h3>
+            <p class="product-short-desc">Three 40&times;40 cm plush cloths with silk-bound overlocked edges for streak-free buffing.</p>
+            <div class="product-price-row">
+              <div class="price-group">
+                <span class="product-price">₹249</span>
+                <span class="product-price-compare">₹499</span>
+                <span class="product-discount-badge">50% OFF</span>
+              </div>
+              <button class="btn-card-add" data-add-bag data-id="microfiber-3pack" data-name="Ultra-Soft Microfiber Device Cloths (3-Pack)" data-price="249">Add to Cart</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Star Product Spotlight Banner -->
+      <div class="spotlight-banner-card">
+        <div class="spotlight-inner">
+          <div class="spotlight-text">
+            <span class="product-discount-badge" style="font-size: 0.85rem; padding: 0.35rem 1rem;">★ 4.5 Stars · 212 Reviews</span>
+            <h3 class="spotlight-headline">The 7-in-1 Kit — everything you need in one stand.</h3>
+            <p class="spotlight-desc">Keycap puller. Retractable brush. Screen pen. Airpod cleaner. Spray bottle. Lint roller. Precision bristles. All magnetically housed in a minimal desktop caddy.</p>
+            <a href="#" class="btn-sand-pill" style="background: var(--color-green-deep); color: var(--text-light);" data-add-bag data-id="cleaner-7in1" data-name="7-in-1 Electronic Cleaner Kit" data-price="299">Add to Cart — ₹299</a>
+          </div>
+          <div class="spotlight-specs">
+            <div class="spec-item">
+              <span class="spec-number">7</span>
+              <span class="spec-label">Precision Tools</span>
+            </div>
+            <div class="spec-item">
+              <span class="spec-number">∞</span>
+              <span class="spec-label">Devices Covered</span>
+            </div>
+            <div class="spec-item">
+              <span class="spec-number">212</span>
+              <span class="spec-label">5-Star Reviews</span>
+            </div>
+            <div class="spec-item">
+              <span class="spec-number">57%</span>
+              <span class="spec-label">Savings Today</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= BENTO GRID: WHAT'S INSIDE ================= -->
+  <section class="section-bento">
+    <div class="container">
+      <span class="section-eyebrow" style="color: var(--text-light-muted);">WHAT'S INSIDE</span>
+      <h2 class="section-title-large" style="color: var(--text-light);">Seven tools. One station.</h2>
+      <p class="section-subtitle-muted" style="color: var(--text-light-muted);">
+        Every tool precision-fit into a compact desktop caddy. Grab. Clean. Return.
+      </p>
+
+      <div class="bento-grid">
+        <div class="bento-card">
+          <div class="bento-icon">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#8ec5d6" stroke-width="1.5">
+              <rect x="6" y="2" width="12" height="20" rx="2"/>
+              <line x1="6" y1="18" x2="18" y2="18"/>
+              <circle cx="12" cy="20" r="0.5" fill="#8ec5d6"/>
+            </svg>
+          </div>
+          <h4 class="bento-title">Screen Cleaning Pen</h4>
+          <p class="bento-desc">Retractable carbon-fiber tip removes fingerprints and oils from phone screens, tablets, and camera lenses without liquid.</p>
+        </div>
+        <div class="bento-card">
+          <div class="bento-icon">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#8ec5d6" stroke-width="1.5">
+              <rect x="2" y="6" width="20" height="12" rx="2"/>
+              <line x1="6" y1="10" x2="6" y2="10.01"/>
+              <line x1="10" y1="10" x2="10" y2="10.01"/>
+              <line x1="14" y1="10" x2="14" y2="10.01"/>
+              <line x1="18" y1="10" x2="18" y2="10.01"/>
+              <line x1="8" y1="14" x2="16" y2="14"/>
+            </svg>
+          </div>
+          <h4 class="bento-title">Keyboard Brush</h4>
+          <p class="bento-desc">Dual-density bristles sweep crumbs, dust, and debris from between keycaps. Soft enough for MacBook, firm enough for mechanicals.</p>
+        </div>
+        <div class="bento-card">
+          <div class="bento-icon">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#8ec5d6" stroke-width="1.5">
+              <circle cx="12" cy="12" r="3"/>
+              <path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/>
+            </svg>
+          </div>
+          <h4 class="bento-title">Keycap Puller</h4>
+          <p class="bento-desc">Wire-style puller safely removes keycaps for deep cleaning. Compatible with Cherry MX, Gateron, and all standard mechanical switches.</p>
+        </div>
+        <div class="bento-card">
+          <div class="bento-icon">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#8ec5d6" stroke-width="1.5">
+              <path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10 10-4.5 10-10S17.5 2 12 2"/>
+              <path d="M8 12a4 4 0 0 0 8 0"/>
+              <circle cx="9" cy="9" r="1" fill="#8ec5d6"/>
+              <circle cx="15" cy="9" r="1" fill="#8ec5d6"/>
+            </svg>
+          </div>
+          <h4 class="bento-title">Earbud Cleaning Tool</h4>
+          <p class="bento-desc">Precision nozzle clears wax and debris from AirPods, Galaxy Buds, and all TWS earbuds. Preserves driver mesh integrity.</p>
+        </div>
+        <div class="bento-card">
+          <div class="bento-icon">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#8ec5d6" stroke-width="1.5">
+              <path d="M8 2v4M16 2v4"/>
+              <rect x="4" y="6" width="16" height="14" rx="2"/>
+              <path d="M7 12h10M7 16h6"/>
+            </svg>
+          </div>
+          <h4 class="bento-title">Spray Bottle</h4>
+          <p class="bento-desc">Fine-mist atomizer evenly distributes cleaning solution across monitors and glass. Fill with water or your preferred screen cleaner.</p>
+        </div>
+        <div class="bento-card">
+          <div class="bento-icon">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#8ec5d6" stroke-width="1.5">
+              <rect x="3" y="3" width="18" height="18" rx="3"/>
+              <line x1="3" y1="9" x2="21" y2="9"/>
+              <line x1="3" y1="15" x2="21" y2="15"/>
+              <line x1="9" y1="3" x2="9" y2="21"/>
+              <line x1="15" y1="3" x2="15" y2="21"/>
+            </svg>
+          </div>
+          <h4 class="bento-title">Lint Roller + Pad</h4>
+          <p class="bento-desc">Compact adhesive roller lifts pet hair, fabric lint, and micro-dust from laptop surfaces, desk mats, and upholstery.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= EDITORIAL / PHILOSOPHY SECTION ================= -->
+  <section class="section-editorial" id="philosophy">
+    <div class="container">
+      <div class="editorial-grid">
+        <div>
+          <span class="eyebrow-tag">OUR PHILOSOPHY</span>
+          <h2 class="editorial-quote">
+            "Clean devices perform better. They last longer. They feel right."
+          </h2>
+        </div>
+        <div>
+          <p class="editorial-body">
+            Equip Lounge was founded on a simple belief: the tools you use daily deserve the same attention as the devices they maintain. We engineer every brush, every pen, every surface with purpose — combining thoughtful materials with minimal design to make device care feel effortless, not like a chore.
+          </p>
+          <a href="#featured" class="btn-sand-pill">
+            Explore Our Collection
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= TRUST / SOCIAL PROOF BAR ================= -->
+  <section class="section-trust">
+    <div class="container">
+      <div class="trust-grid">
+        <div class="trust-item">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#18261e" stroke-width="1.5">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+          </svg>
+          <div>
+            <strong>Genuine & Verified</strong>
+            <span>100% Authentic Products</span>
+          </div>
+        </div>
+        <div class="trust-item">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#18261e" stroke-width="1.5">
+            <rect x="1" y="3" width="15" height="13" rx="2"/>
+            <path d="M16 8h4l3 3v5a1 1 0 0 1-1 1h-2"/>
+            <circle cx="5.5" cy="18.5" r="2.5"/>
+            <circle cx="18.5" cy="18.5" r="2.5"/>
+          </svg>
+          <div>
+            <strong>Free Shipping</strong>
+            <span>Orders above ₹499</span>
+          </div>
+        </div>
+        <div class="trust-item">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#18261e" stroke-width="1.5">
+            <path d="M3 12a9 9 0 1 0 18 0 9 9 0 0 0-18 0"/>
+            <path d="M12 8v4l3 3"/>
+          </svg>
+          <div>
+            <strong>Easy Returns</strong>
+            <span>7-Day Return Policy</span>
+          </div>
+        </div>
+        <div class="trust-item">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#18261e" stroke-width="1.5">
+            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78L12 21.23l8.84-8.84a5.5 5.5 0 0 0 0-7.78z"/>
+          </svg>
+          <div>
+            <strong>212 Happy Reviews</strong>
+            <span>4.5 ★ Average Rating</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="footer-warm" id="about">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a href="#" class="brand-logo" style="font-size: 1.6rem;">Equip Lounge</a>
+          <p class="footer-desc">
+            Premium device care essentials — designed for people who value clean technology, minimal design, and tools that simply work.
+          </p>
+        </div>
+        <div>
+          <h4 class="footer-col-title">Shop</h4>
+          <ul class="footer-links">
+            <li><a href="#featured" class="footer-link">Cleaning Kits</a></li>
+            <li><a href="#featured" class="footer-link">Screen Care</a></li>
+            <li><a href="#featured" class="footer-link">Microfiber Cloths</a></li>
+            <li><a href="#featured" class="footer-link">Accessories</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="footer-col-title">Company</h4>
+          <ul class="footer-links">
+            <li><a href="#philosophy" class="footer-link">About Equip Lounge</a></li>
+            <li><a href="#philosophy" class="footer-link">Our Philosophy</a></li>
+            <li><a href="#" class="footer-link">Device Care Guide</a></li>
+            <li><a href="#" class="footer-link">Blog</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="footer-col-title">Customer Care</h4>
+          <ul class="footer-links">
+            <li><a href="mailto:equiplounge@gmail.com" class="footer-link">📧 equiplounge@gmail.com</a></li>
+            <li><a href="#" class="footer-link">Shipping & Returns</a></li>
+            <li><a href="#" class="footer-link">Warranty Support</a></li>
+            <li><a href="#" class="footer-link">Mon - Sat: 9 AM - 6 PM IST</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div>&copy; 2026 EQUIP LOUNGE. ALL RIGHTS RESERVED.</div>
+        <div style="display: flex; gap: 1.5rem;">
+          <a href="#" class="footer-link">PRIVACY</a>
+          <a href="#" class="footer-link">TERMS</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ================= CART DRAWER ================= -->
+  <div class="cart-drawer-overlay" id="cartOverlay"></div>
+  <aside class="cart-drawer" id="cartDrawer" aria-label="Shopping Cart">
+    <div class="cart-header">
+      <h2 class="cart-title">Your Cart</h2>
+      <button class="menu-circle-btn" id="cartClose" aria-label="Close cart">&times;</button>
+    </div>
+    <div class="cart-items" id="cartItems">
+      <!-- Managed by app.js -->
+    </div>
+    <div class="cart-footer">
+      <div class="cart-subtotal">
+        <span>Subtotal</span>
+        <span id="cartSubtotal">₹0</span>
+      </div>
+      <p style="font-size: 0.8rem; color: var(--text-dark-muted); margin-bottom: 1.25rem; text-align: center;">
+        Taxes and free shipping calculated at checkout.
+      </p>
+      <button class="btn-checkout" id="btnProceedCheckout">
+        Proceed to Checkout &rarr;
+      </button>
+    </div>
+  </aside>
+
+  <!-- ================= DIRECT CHECKOUT MODAL ================= -->
+  <div class="modal-overlay" id="checkoutModalOverlay">
+    <div class="checkout-box">
+      <button class="modal-close-btn" id="checkoutClose" aria-label="Close checkout">&times;</button>
+      
+      <div class="checkout-header">
+        <span class="checkout-badge">Instant UPI & Cards</span>
+        <h2 class="checkout-title">Secure Express Checkout</h2>
+        <p class="checkout-subtitle">Direct delivery across India • Verified 256-bit Razorpay Gateway</p>
+      </div>
+
+      <div class="checkout-body">
+        <!-- Left: Shipping & Customer Form -->
+        <div class="checkout-form-col">
+          <h3 class="checkout-section-title">1. Shipping & Contact Details</h3>
+          
+          <div class="form-group">
+            <label for="custName" class="form-label">Full Name *</label>
+            <input type="text" id="custName" class="form-input" placeholder="e.g. Rahul Sharma" required>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="custPhone" class="form-label">Phone Number (for Courier SMS) *</label>
+              <input type="tel" id="custPhone" class="form-input" placeholder="10-digit Mobile Number" maxlength="10" required>
+            </div>
+            <div class="form-group">
+              <label for="custEmail" class="form-label">Email Address (Optional)</label>
+              <input type="email" id="custEmail" class="form-input" placeholder="name@example.com">
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="custAddress" class="form-label">Complete Street Address *</label>
+            <input type="text" id="custAddress" class="form-input" placeholder="Flat / House No., Apartment, Street, Landmark" required>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="custCity" class="form-label">City *</label>
+              <input type="text" id="custCity" class="form-input" placeholder="e.g. Mumbai, Bengaluru" required>
+            </div>
+            <div class="form-group">
+              <label for="custPincode" class="form-label">PIN Code *</label>
+              <input type="text" id="custPincode" class="form-input" placeholder="6-digit PIN" maxlength="6" required>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Order Summary & Payment Button -->
+        <div class="checkout-summary-col">
+          <h3 class="checkout-section-title">2. Order Summary</h3>
+          <div class="checkout-items" id="checkoutItemsList">
+            <!-- Populated by app.js -->
+          </div>
+
+          <div class="checkout-pricing">
+            <div class="pricing-row">
+              <span>Subtotal</span>
+              <span id="checkoutSubtotal">₹0</span>
+            </div>
+            <div class="pricing-row">
+              <span>Express Shipping</span>
+              <span class="free-shipping-tag">FREE (All India)</span>
+            </div>
+            <div class="pricing-divider"></div>
+            <div class="pricing-row pricing-total">
+              <span>Total Payable</span>
+              <span id="checkoutTotal" class="checkout-total-amt">₹0</span>
+            </div>
+          </div>
+
+          <button type="button" class="btn-razorpay-pay" id="btnRazorpayPay">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2" y="4" width="20" height="16" rx="2"/>
+              <line x1="2" y1="10" x2="22" y2="10"/>
+            </svg>
+            <span id="btnPayLabel">Pay with UPI / Cards</span>
+          </button>
+
+          <div class="payment-trust-badges">
+            <span>⚡ GPay • PhonePe • Paytm • Cards • NetBanking</span>
+            <div class="secure-tag">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm-2 16l-4-4 1.41-1.41L10 14.17l6.59-6.59L18 9l-8 8z"/>
+              </svg>
+              <span>100% Encrypted & Safe via Razorpay</span>
+            </div>
+          </div>
+
+          <!-- Demo Test Simulation for testing without live credentials -->
+          <div style="margin-top: 1rem; text-align: center;">
+            <button type="button" id="btnDemoSimulation" class="btn-demo-sim">
+              🧪 Test Demo Order (Simulate Success)
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= ORDER SUCCESS MODAL ================= -->
+  <div class="modal-overlay" id="orderSuccessOverlay">
+    <div class="success-box">
+      <div class="success-icon-wrap">
+        <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#f4efe4" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="20 6 9 17 4 12"/>
+        </svg>
+      </div>
+      <span class="success-badge">Payment & Order Confirmed</span>
+      <h2 class="success-title">Thank You For Your Order!</h2>
+      <p class="success-desc">
+        We've received your order. Your items are being carefully packed at our fulfillment station.
+      </p>
+
+      <div class="order-receipt-card">
+        <div class="receipt-row">
+          <span class="receipt-lbl">Order Number:</span>
+          <span class="receipt-val" id="receiptOrderId">EL-ORD-9821</span>
+        </div>
+        <div class="receipt-row">
+          <span class="receipt-lbl">Razorpay Payment ID:</span>
+          <span class="receipt-val font-mono" id="receiptPayId">pay_test_123456</span>
+        </div>
+        <div class="receipt-row">
+          <span class="receipt-lbl">Total Paid:</span>
+          <span class="receipt-val highlight" id="receiptAmount">₹299</span>
+        </div>
+        <div class="receipt-row">
+          <span class="receipt-lbl">Delivery To:</span>
+          <span class="receipt-val" id="receiptAddress">Rahul, Mumbai</span>
+        </div>
+      </div>
+
+      <div class="success-actions">
+        <button type="button" class="btn-sand-pill" id="btnSuccessWhatsapp" style="background: #25D366; color: #fff; width: 100%; margin-bottom: 0.5rem; font-weight: 700; box-shadow: 0 4px 15px rgba(37, 211, 102, 0.35);">
+          📲 Forward Receipt to Store WhatsApp
+        </button>
+        <p style="font-size: 0.8rem; color: #1b7a42; margin-bottom: 1rem; font-weight: 600;">
+          ⚡ Order receipt automatically forwarded to fulfillment dispatch!
+        </p>
+        <button type="button" class="btn-sand-pill" id="btnSuccessClose" style="background: var(--color-green-deep); color: var(--text-light); width: 100%;">
+          Continue Shopping &rarr;
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= QUICK VIEW DIALOG ================= -->
+  <div class="modal-overlay" id="modalOverlay">
+    <div class="modal-box">
+      <button class="modal-close-btn" id="modalClose" aria-label="Close modal">&times;</button>
+      <div class="modal-media" id="modalMediaWrap">
+        <img src="images/cleaner-kit-product.jpg" alt="7-in-1 Electronic Cleaner Kit" class="modal-product-img" id="modalProductImg">
+      </div>
+      <div class="modal-info">
+        <span style="font-size: 0.75rem; text-transform: uppercase; color: var(--text-dark-subtle); letter-spacing: 0.1em; font-weight: 700;" id="modalCategory">Equip Lounge</span>
+        <h2 style="font-family: var(--font-heading); font-size: 1.8rem; font-weight: 700; margin: 0.4rem 0;" id="modalTitle">7-in-1 Electronic Cleaner Kit</h2>
+        <div class="modal-price-row" id="modalPriceRow">
+          <span style="font-size: 1.4rem; font-weight: 700; color: var(--color-green-deep);" id="modalPrice">₹299</span>
+          <span style="font-size: 1rem; text-decoration: line-through; color: var(--text-dark-subtle); margin-left: 0.5rem;" id="modalCompare">₹699</span>
+          <span class="product-discount-badge" style="margin-left: 0.5rem;" id="modalDiscount">57% OFF</span>
+        </div>
+        <div class="modal-rating" style="margin: 0.5rem 0 1rem; font-size: 0.85rem; color: var(--text-dark-muted);">
+          ★★★★½ <span id="modalReviews">212 reviews</span>
+        </div>
+        <p style="color: var(--text-dark-muted); font-size: 0.95rem; line-height: 1.7;" id="modalDesc">
+          A complete multi-device cleaning solution featuring 7 precision tools — keyboard brush, screen pen, keycap puller, earbud cleaner, spray bottle, lint roller, and bristle pad — all housed in a compact desktop caddy.
+        </p>
+        <button class="btn-sand-pill" style="margin-top: 1.5rem; width: 100%; background: var(--color-green-deep); color: var(--text-light);" id="modalAddBtn" data-add-bag>
+          Add to Cart — ₹299
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= MOBILE STICKY BUY BAR ================= -->
+  <div class="mobile-sticky-buy-bar" id="mobileStickyBar">
+    <div class="sticky-product-info">
+      <img src="images/cleaner-kit-product.jpg" alt="7-in-1 Kit" class="sticky-thumb">
+      <div>
+        <div class="sticky-name">7-in-1 Cleaner Kit</div>
+        <div class="sticky-price">
+          <span class="sticky-curr">₹299</span>
+          <s class="sticky-strike">₹699</s>
+          <span class="sticky-discount">57% OFF</span>
+        </div>
+      </div>
+    </div>
+    <button class="sticky-buy-btn" id="stickyBuyBtn" data-add-bag data-id="cleaner-7in1" data-name="7-in-1 Precision Electronic Cleaner Kit" data-price="299" data-image="images/cleaner-kit-product.jpg">
+      <span>Order Now ⚡</span>
+    </button>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#f4efe4" stroke-width="2">
+      <polyline points="20 6 9 17 4 12"/>
+    </svg>
+    <span id="toastMessage">Item added to your cart</span>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
