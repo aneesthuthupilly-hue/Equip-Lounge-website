@@ -465,7 +465,6 @@ document.addEventListener('DOMContentLoaded', () => {
   const checkoutTotal = document.getElementById('checkoutTotal');
   const btnRazorpayPay = document.getElementById('btnRazorpayPay');
   const btnPayLabel = document.getElementById('btnPayLabel');
-  const btnDemoSimulation = document.getElementById('btnDemoSimulation');
 
   const orderSuccessOverlay = document.getElementById('orderSuccessOverlay');
   const receiptOrderId = document.getElementById('receiptOrderId');
@@ -694,31 +693,6 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // Demo Simulation Handler
-  if (btnDemoSimulation) {
-    btnDemoSimulation.addEventListener('click', () => {
-      let customer = validateCheckoutForm();
-      if (!customer) {
-        // Auto-fill demo customer for quick test
-        document.getElementById('custName').value = 'Rahul Sharma';
-        document.getElementById('custPhone').value = '9876543210';
-        document.getElementById('custEmail').value = 'rahul@example.com';
-        document.getElementById('custAddress').value = 'Flat 402, Lotus Tower, MG Road';
-        document.getElementById('custCity').value = 'Bengaluru';
-        document.getElementById('custPincode').value = '560001';
-        customer = validateCheckoutForm();
-      }
-
-      const subtotal = getCartSubtotal();
-      const demoOrderId = 'EL-ORD-' + Math.floor(100000 + Math.random() * 900000);
-      const demoPayId = 'pay_demo_' + Math.random().toString(36).substring(2, 10);
-
-      showToast('Simulating Razorpay payment success...');
-      setTimeout(() => {
-        handleOrderSuccess(demoPayId, demoOrderId, customer, subtotal);
-      }, 700);
-    });
-  }
 
   // Success Modal Actions
   if (btnSuccessClose) {

@@ -1973,22 +1973,6 @@ button {
   font-weight: 600;
 }
 
-.btn-demo-sim {
-  background: transparent;
-  border: 1px dashed rgba(24, 38, 30, 0.3);
-  border-radius: 50px;
-  padding: 0.45rem 1rem;
-  font-size: 0.8rem;
-  color: var(--text-dark-muted);
-  cursor: pointer;
-  transition: all 0.15s ease;
-}
-
-.btn-demo-sim:hover {
-  background: rgba(24, 38, 30, 0.05);
-  color: var(--color-green-deep);
-  border-color: var(--color-green-deep);
-}
 
 /* ================= SUCCESS MODAL ================= */
 .success-box {
